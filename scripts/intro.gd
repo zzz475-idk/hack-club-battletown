@@ -1,8 +1,8 @@
-extends CanvasLayer
+extends CanvasLayer;
 
 
 
-@onready var transition_rect: ColorRect = $"transition rect"
+@onready var transition_rect: ColorRect = $"transition rect";
 
 @onready var animation: AnimatedSprite2D = $animation;
 @export var start_screen: PackedScene;
@@ -14,5 +14,7 @@ func _on_animation_animation_finished() -> void:
 	tween.set_trans(Tween.TRANS_SPRING);
 	tween.tween_property(transition_rect, "color", Color(), transition_length);
 	await(get_tree().create_timer(transition_length).timeout);
-	get_tree().change_scene_to_packed(start_screen);
-	
+	if (start_screen != null):
+		get_tree().change_scene_to_packed(start_screen);
+	else:
+		print("there is no { start scene } found");

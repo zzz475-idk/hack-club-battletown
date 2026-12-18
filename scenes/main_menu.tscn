@@ -162,10 +162,10 @@ autoplay = &"title"
 
 [node name="loading label" type="RichTextLabel" parent="." unique_id=849425082]
 modulate = Color(1, 1, 1, 0)
-offset_left = 165.0
-offset_top = 141.0
-offset_right = 234.0
-offset_bottom = 154.0
+offset_left = 161.0
+offset_top = 138.0
+offset_right = 240.0
+offset_bottom = 160.0
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "[wave]loading[/wave]"
