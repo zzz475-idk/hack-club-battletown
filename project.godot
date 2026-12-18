@@ -11,14 +11,23 @@ config_version=5
 [application]
 
 config/name="hack club battletown"
+run/main_scene="uid://b1632iyl6q50p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=60
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
+
+[autoload]
+
+Transition="*uid://bxfloityq28e2"
+Screen="*uid://bm4bjugc7y5h4"
 
 [display]
 
 window/size/viewport_width=240
 window/size/viewport_height=160
-window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
@@ -42,6 +51,7 @@ folder_colors={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

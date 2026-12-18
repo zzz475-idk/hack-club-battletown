@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cblur2i5bylrk"]
+
+[ext_resource type="Texture2D" uid="uid://bbymjwgvyg0oj" path="res://icon.svg" id="1_l6cm7"]
+
+[node name="main menu" type="Node" unique_id=2136554462]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1016477712]
+position = Vector2(89, 73)
+texture = ExtResource("1_l6cm7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2139437901]
+position = Vector2(92, 75)
