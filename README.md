@@ -20,3 +20,7 @@ how to play with it:
 -there will be a "run game" button at the top of the page;
 -click it;
 -(optional) there is a fullscreen button in the corner of the game window, click it to switch to fullscreen mode;
+
+story:
+  you have been bullied, you have nobody, you wish you could end this...
+  you climb THE MOUNTAIN to get enought high to wish your wish from THE STAR that only happens once in 470 year
