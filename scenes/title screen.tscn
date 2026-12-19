@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://uehf5vsa5fq3" path="res://scripts/title screen.gd" id="1_ekxnf"]
 [ext_resource type="Shader" uid="uid://dwo4mi22lwaay" path="res://shaders/sky.gdshader" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://bhhccc12ilyw6" path="res://scenes/test arena.tscn" id="2_bqqt6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("1_l6cm7")
@@ -116,6 +117,7 @@ _data = {
 
 [node name="title screen" type="Node" unique_id=2136554462]
 script = ExtResource("1_ekxnf")
+next_scene = ExtResource("2_bqqt6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2139437901]
 position = Vector2(120, 80)
