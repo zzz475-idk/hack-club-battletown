@@ -20,8 +20,6 @@ offset_bottom = 8.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1561390895]
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=120660503]
-
 [node name="jump buffer timer" type="Timer" parent="." unique_id=2041309403]
 wait_time = 0.11
 one_shot = true

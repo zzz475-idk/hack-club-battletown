@@ -182,6 +182,7 @@ grow_vertical = 2
 color = Color(0.011764706, 0.011764706, 0.011764706, 1)
 
 [node name="loading label" type="RichTextLabel" parent="loading screen/CanvasLayer" unique_id=1663609825]
+process_mode = 3
 offset_left = 154.0
 offset_top = 138.0
 offset_right = 244.0

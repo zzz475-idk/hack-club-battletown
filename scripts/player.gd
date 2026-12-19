@@ -2,7 +2,7 @@ extends CharacterBody2D;
 
 #nodes
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
-@onready var animation_player: AnimationPlayer = $AnimationPlayer;
+@onready var color_rect: ColorRect = $ColorRect;
 
 #variables
 @export var speed: float;
@@ -10,6 +10,7 @@ extends CharacterBody2D;
 @export var gravity: float;
 var can_move: bool = true;
 var can_jump: bool = true
+var landed: bool = true;
 
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _physics_process(delta: float) -> void:
 	walking(delta);
 	jumping(delta);
 	falling(delta);
+	animation()
 
 #my functions
 func walking(delta: float) -> void:
@@ -50,8 +52,13 @@ func jumping(delta: float) -> void:
 func falling(delta: float) -> void:
 	if (!(is_on_floor())):
 		velocity.y += gravity * delta;
+		landed = false;
 	if (is_on_floor()):
 		jump_buffer_timer.start();
+		landed = true;
+
+func animation() -> void:
+	pass
 
 #signals
 func _on_jump_buffer_timer_timeout() -> void:

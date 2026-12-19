@@ -108,6 +108,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("loading label:process_mode")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bqqt6"]
 _data = {
@@ -128,6 +140,7 @@ offset_right = 240.0
 offset_bottom = 160.0
 
 [node name="title" type="RichTextLabel" parent="." unique_id=1152781001]
+process_mode = 3
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -163,6 +176,7 @@ libraries/ = SubResource("AnimationLibrary_bqqt6")
 autoplay = &"title"
 
 [node name="loading label" type="RichTextLabel" parent="." unique_id=849425082]
+process_mode = 3
 modulate = Color(1, 1, 1, 0)
 offset_left = 154.0
 offset_top = 138.0
