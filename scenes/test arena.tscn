@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c226beu77iepu" path="res://sprites/1. tileset.png" id="1_imk5v"]
 [ext_resource type="Shader" uid="uid://jmxgss32h5j4" path="res://shaders/bg.gdshader" id="2_w5snb"]
 [ext_resource type="PackedScene" uid="uid://cyoicm0aqlylo" path="res://scenes/player.tscn" id="3_w5snb"]
+[ext_resource type="PackedScene" uid="uid://bnac6ak8pxhrm" path="res://scenes/death_zone.tscn" id="4_os2wc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s4p80"]
 texture = ExtResource("1_imk5v")
@@ -134,6 +135,9 @@ _data = {
 &"transition": SubResource("Animation_s4p80")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(122, 20)
+
 [node name="TileMapLayer" type="TileMapLayer" unique_id=1312636151]
 tile_set = SubResource("TileSet_g4v7s")
 
@@ -196,25 +200,11 @@ vertical_alignment = 1
 [node name="player" parent="." unique_id=1386419762 instance=ExtResource("3_w5snb")]
 position = Vector2(16, -56)
 
-[node name="cage" type="Label" parent="." unique_id=555169565]
-visible = false
-offset_left = 168.0
-offset_top = -24.0
-offset_right = 228.0
-offset_bottom = -10.0
-text = "cage"
+[node name="death zones" type="Node2D" parent="." unique_id=921374865]
 
-[node name="Label" type="Label" parent="cage" unique_id=1228910673]
-layout_mode = 0
-offset_left = -8.0
-offset_top = -24.0
-offset_right = 67.0
-offset_bottom = -10.0
-text = "label"
+[node name="death zone" parent="death zones" unique_id=18459546 instance=ExtResource("4_os2wc")]
+position = Vector2(-32, 46)
 
-[node name="Label2" type="Label" parent="cage" unique_id=261951054]
-layout_mode = 0
-offset_left = -112.0
-offset_right = -22.0
-offset_bottom = 14.0
-text = "button"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death zones/death zone" unique_id=1613174795]
+position = Vector2(-21, 0)
+shape = SubResource("RectangleShape2D_g4v7s")

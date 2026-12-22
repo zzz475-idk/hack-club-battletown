@@ -2,7 +2,8 @@ extends CharacterBody2D;
 
 #nodes
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
-@onready var color_rect: ColorRect = $ColorRect;
+@onready var animations: AnimatedSprite2D = $animations
+
 
 #variables
 @export var speed: float;
@@ -48,6 +49,7 @@ func jumping(delta: float) -> void:
 		if (can_move == true):
 			if (can_jump == true):
 				velocity.y = -(jump_power);
+				Input.start_joy_vibration(0, 0.7, 0.0, 0.1);
 
 func falling(delta: float) -> void:
 	if (!(is_on_floor())):
@@ -56,11 +58,20 @@ func falling(delta: float) -> void:
 	if (is_on_floor()):
 		jump_buffer_timer.start();
 		landed = true;
+	if (velocity.y > 256):
+		Input.start_joy_vibration(0, 0.1, 0.0, 0.1)
 
 func animation() -> void:
-	pass
+	#when goin left
+	if (velocity.x < 0):
+		animations.play("move");
+		animations.flip_h = true;
+	elif (velocity.x > 0):
+		animations.play("move");
+		animations.flip_h = false;
+	else:
+		animations.play("idle");
 
 #signals
 func _on_jump_buffer_timer_timeout() -> void:
 	can_jump = false;
-	print(" el jordna és kek")

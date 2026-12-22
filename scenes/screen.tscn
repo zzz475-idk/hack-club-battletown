@@ -4,12 +4,12 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("1_erqjc")
-shader_parameter/resolution = Vector2(360, 240)
+shader_parameter/resolution = Vector2(2400, 1600)
 shader_parameter/scan_line_amount = 1.0
 shader_parameter/warp_amount = 0.0
 shader_parameter/noise_amount = 0.0
 shader_parameter/interference_amount = 0.0
-shader_parameter/grille_amount = 0.1
+shader_parameter/grille_amount = 0.0
 shader_parameter/grille_size = 1.0
 shader_parameter/vignette_amount = 0.50000002375
 shader_parameter/vignette_intensity = 0.30000001425
