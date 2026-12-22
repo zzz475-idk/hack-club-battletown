@@ -20,8 +20,8 @@ size = Vector2(7, 12)
 [node name="player" type="CharacterBody2D" unique_id=1386419762]
 script = ExtResource("1_3vyb7")
 speed = 5000.0
-jump_power = 100.0
-gravity = 270.0
+jump_power = 6810.0
+gravity = 320.0
 
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=749192128]
 position = Vector2(0, -4)

@@ -14,6 +14,7 @@ extends CharacterBody2D;
 @export var camera_limit_right: int = 10000000;
 @export var camera_limit_top: int = -10000000;
 @export var camera_limit_bottom: int = 10000000;
+var jump_counts: int = 2;
 var can_move: bool = true;
 var can_jump: bool = true
 var landed: bool = true;
@@ -49,19 +50,24 @@ func jumping(delta: float) -> void:
 	if (is_on_floor()):
 		if (can_move == true):
 			can_jump = true;
+			jump_counts = 2;
+			
 	
 	if (Input.is_action_just_pressed("ui_up")):
 		if (can_move == true):
 			if (can_jump == true):
-				velocity.y = -(jump_power);
-				Input.start_joy_vibration(0, 0.7, 0.0, 0.1);
+				if (jump_counts != 0):
+					velocity.y = -(jump_power) * delta;
+					Input.start_joy_vibration(0, 0.7, 0.0, 0.1);
+					jump_counts -= 1;
 
 func falling(delta: float) -> void:
 	if (!(is_on_floor())):
 		velocity.y += gravity * delta;
 		landed = false;
 	if (is_on_floor()):
-		jump_buffer_timer.start();
+		if (jump_counts <= 0):
+			jump_buffer_timer.start();
 		landed = true;
 	if (velocity.y > 96):
 		Input.start_joy_vibration(0, 0.1, 0.0, 0.1)
