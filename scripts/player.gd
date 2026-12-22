@@ -2,27 +2,32 @@ extends CharacterBody2D;
 
 #nodes
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
-@onready var animations: AnimatedSprite2D = $animations
+@onready var animations: AnimatedSprite2D = $animations;
+@onready var camera_2d: Camera2D = $Camera2D;
 
 
 #variables
 @export var speed: float;
 @export var jump_power: float;
 @export var gravity: float;
+@export var camera_limit_left: int = -10000000;
+@export var camera_limit_right: int = 10000000;
+@export var camera_limit_top: int = -10000000;
+@export var camera_limit_bottom: int = 10000000;
 var can_move: bool = true;
 var can_jump: bool = true
 var landed: bool = true;
 
 
 func _ready() -> void:
-	pass
+	camera_limiter();
 
 
 func _physics_process(delta: float) -> void:
 	walking(delta);
 	jumping(delta);
 	falling(delta);
-	animation()
+	animation();
 
 #my functions
 func walking(delta: float) -> void:
@@ -58,7 +63,7 @@ func falling(delta: float) -> void:
 	if (is_on_floor()):
 		jump_buffer_timer.start();
 		landed = true;
-	if (velocity.y > 256):
+	if (velocity.y > 96):
 		Input.start_joy_vibration(0, 0.1, 0.0, 0.1)
 
 func animation() -> void:
@@ -71,6 +76,12 @@ func animation() -> void:
 		animations.flip_h = false;
 	else:
 		animations.play("idle");
+
+func camera_limiter() -> void:
+	camera_2d.limit_left = camera_limit_left;
+	camera_2d.limit_right = camera_limit_right;
+	camera_2d.limit_bottom = camera_limit_bottom;
+	camera_2d.limit_top = camera_limit_top;
 
 #signals
 func _on_jump_buffer_timer_timeout() -> void:
