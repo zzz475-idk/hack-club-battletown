@@ -43,4 +43,8 @@ drag_horizontal_enabled = true
 drag_left_margin = 0.1
 drag_right_margin = 0.1
 
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=737791215]
+target_position = Vector2(0, 10)
+collide_with_areas = true
+
 [connection signal="timeout" from="jump buffer timer" to="." method="_on_jump_buffer_timer_timeout"]

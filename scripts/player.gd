@@ -4,6 +4,7 @@ extends CharacterBody2D;
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
 @onready var animations: AnimatedSprite2D = $animations;
 @onready var camera_2d: Camera2D = $Camera2D;
+@onready var ray_cast_2d: RayCast2D = $RayCast2D;
 
 
 #variables
@@ -14,6 +15,7 @@ extends CharacterBody2D;
 @export var camera_limit_right: int = 10000000;
 @export var camera_limit_top: int = -10000000;
 @export var camera_limit_bottom: int = 10000000;
+var pressing_jump: bool = false;
 var jump_counts: int = 2;
 var can_move: bool = true;
 var can_jump: bool = true
@@ -50,10 +52,17 @@ func jumping(delta: float) -> void:
 	if (is_on_floor()):
 		if (can_move == true):
 			can_jump = true;
-			jump_counts = 2;
-			
+		
+	if (ray_cast_2d.get_collider() == $".."):
+		jump_counts = 2;
 	
 	if (Input.is_action_just_pressed("ui_up")):
+		pressing_jump = true;
+		await(get_tree().create_timer(0.1).timeout);
+		pressing_jump = false;
+		
+	if (pressing_jump == true):
+		pressing_jump = false;
 		if (can_move == true):
 			if (can_jump == true):
 				if (jump_counts != 0):
@@ -92,3 +101,4 @@ func camera_limiter() -> void:
 #signals
 func _on_jump_buffer_timer_timeout() -> void:
 	can_jump = false;
+	
