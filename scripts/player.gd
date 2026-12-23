@@ -38,7 +38,10 @@ func walking(delta: float) -> void:
 	#moveing left
 	if (Input.is_action_pressed("ui_left")):
 		if (can_move == true):
-			velocity.x = -(speed) * delta;
+			if (position.x > 0):
+				velocity.x = -(speed) * delta;
+			else:
+				velocity.x = 0;
 	#moveing right
 	elif (Input.is_action_pressed("ui_right")):
 		if (can_move == true):

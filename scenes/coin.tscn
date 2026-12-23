@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cnol0sc5bla42"]
+
+[ext_resource type="Texture2D" uid="uid://c64ucool1o8b8" path="res://sprites/coin/coin1.png" id="1_d14el"]
+[ext_resource type="Texture2D" uid="uid://daom6e5r0gfu4" path="res://sprites/coin/coin2.png" id="2_1ikuy"]
+[ext_resource type="Texture2D" uid="uid://dmegpeg0omowy" path="res://sprites/coin/coin3.png" id="3_wnlwo"]
+[ext_resource type="Texture2D" uid="uid://dgbx88ptpe3v5" path="res://sprites/coin/coin4.png" id="4_jig8b"]
+[ext_resource type="Script" uid="uid://0ve3yqu1b7mg" path="res://scripts/coin.gd" id="5_1ikuy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_d14el")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1ikuy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wnlwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jig8b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8, 8)
+
+[node name="coin" type="Area2D" unique_id=1752494707]
+script = ExtResource("5_1ikuy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1900804357]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+autoplay = "default"
+frame_progress = 0.8850917
+offset = Vector2(0, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911183358]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -21,8 +21,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Transition="*uid://bxfloityq28e2"
 Screen="*uid://bm4bjugc7y5h4"
+Global="*uid://db8msi5qimsx3"
 
 [display]
 
