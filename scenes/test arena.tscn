@@ -264,7 +264,6 @@ autoplay = &"transition"
 [node name="CanvasLayer" type="CanvasLayer" parent="loading screen" unique_id=1133833596]
 
 [node name="ColorRect" type="ColorRect" parent="loading screen/CanvasLayer" unique_id=75796880]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -274,7 +273,6 @@ color = Color(0.011764706, 0.011764706, 0.011764706, 1)
 
 [node name="loading label" type="RichTextLabel" parent="loading screen/CanvasLayer" unique_id=1663609825]
 process_mode = 3
-visible = false
 offset_left = 154.0
 offset_top = 138.0
 offset_right = 244.0

@@ -35,3 +35,4 @@ func _on_body_entered(body: Node2D) -> void:
 	if (body.name == "player"):
 		queue_free();
 		Global.coins += 1;
+		Input.start_joy_vibration(0, 0.64, 0.0, 0.1);
