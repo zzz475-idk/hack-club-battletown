@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://gbui42e8ppq2"]
+
+[ext_resource type="Texture2D" uid="uid://cavd2stljgym2" path="res://sprites/2. tileset.png" id="1_b0s10"]
+[ext_resource type="Script" uid="uid://ka2gqvabs4go" path="res://scripts/mushroom.gd" id="2_0bdi0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = ExtResource("1_b0s10")
+region = Rect2(0, 97, 34, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(30, 8)
+
+[node name="mushroom" type="Sprite2D" unique_id=1164747240]
+texture = SubResource("AtlasTexture_g4v7s")
+script = ExtResource("2_0bdi0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=455541483]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1169639598]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

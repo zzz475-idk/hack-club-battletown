@@ -6,4 +6,4 @@ extends Area2D;
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 	if (body == player):
-		Input.start_joy_vibration(0, 0.5, 1.0, 0.2);
+		Input.start_joy_vibration(0, 0.5, 1.0, 0.1);
